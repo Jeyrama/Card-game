@@ -61,3 +61,12 @@ function cardGame(card1, card2, trump) {
 }
 
 // or
+
+function cardGame(c1, c2, trump) {
+  if (c1 === c2) return 'Someone cheats.'
+  let c1Trump = c1.includes(trump), c2Trump = c2.includes(trump)
+  if (c1 === 'joker' || (c1Trump && !c2Trump)) return 'The first card won.'
+  if (c2 === 'joker' || (!c1Trump && c2Trump)) return 'The second card won.'
+  if (!c1Trump && !c2Trump && c1.slice(-1) !== c2.slice(-1)) return 'Let us play again.'
+  return (deck.indexOf(c1) > deck.indexOf(c2) ? 'The first' : 'The second') + ' card won.'
+}
