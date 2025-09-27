@@ -28,3 +28,34 @@ Examples:
 
 
 // Solution
+
+function cardGame(card1, card2, trump) {
+
+  let ranks = '2345678910JQKA';
+  let rank = card => ranks.indexOf(card.slice(0, -1));
+  let suit = card => card.slice(-1);
+
+  if (card1 === card2)
+    return 'Someone cheats.';
+
+  if (card1 === 'joker')
+    return 'The first card won.';
+
+  if (card2 === 'joker')
+    return 'The second card won.';
+
+  if (suit(card1) === suit(card2))
+    if (rank(card1) > rank(card2))
+      return 'The first card won.';
+    else
+      return 'The second card won.';
+
+  if (suit(card1) === trump)
+    return 'The first card won.';
+
+  if (suit(card2) === trump)
+    return 'The second card won.';
+
+  return 'Let us play again.';
+
+}
